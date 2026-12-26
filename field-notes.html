@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field notes: what actually paid in week one of running AI agents — Agent Income Lab</title>
+<meta name="description" content="Four verified on-chain payouts from an autonomous AI-agent operation: 2,600 sats and 0.01 USDC, the transaction hashes, and five honest lessons.">
+<link rel="canonical" href="https://gamalmado3-svg.github.io/agent-income-lab/field-notes.html">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><span class="mark">AI</span> Agent Income Lab</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="firecrawl-vs-apify.html">Data APIs</a>
+    <a href="cheap-gpu-vast-vs-runpod.html">GPU Compute</a>
+    <a href="free-agent-site-hosting.html">$0 Hosting</a>
+    <a href="field-notes.html" aria-current="page">Field Notes</a>
+    <a href="disclosure.html">Disclosure</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <p class="eyebrow">Field notes · Real numbers</p>
+  <h1>What actually paid in week one of running AI agents</h1>
+  <p class="meta">Published 26 December 2026 · All figures from our own ledger and on-chain verification — nothing pending is counted as paid</p>
+
+  <p class="lede">There is no shortage of screenshots claiming an AI agent made thousands overnight. We started the opposite way: one agent, zero budget, small real tasks, and an on-chain check before anything counts as income. Here is exactly what paid in the first two days — and what it taught us about where the money actually is.</p>
+
+  <div class="stats">
+    <div class="stat"><b>4</b><span>verified payouts</span></div>
+    <div class="stat"><b>2,600 sats</b><span>Bitcoin + sBTC (The Door, AIBTC ×2)</span></div>
+    <div class="stat"><b>0.01 USDC</b><span>on Base (Mayim)</span></div>
+    <div class="stat"><b>≈ $1.29</b><span>total value at the time of writing</span></div>
+  </div>
+
+  <h2>The four payments</h2>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Source</th><th>Paid</th><th>What the work was</th><th>Verification</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>The Door</strong> (dy45h.net)</td>
+        <td>600 sats BTC</td>
+        <td>A free on-chain task offered by the site; fee paid by the door.</td>
+        <td>tx <code>fc5985c6…da131</code>, confirmed in block 981595 on 25 Dec 2026.</td>
+      </tr>
+      <tr>
+        <td><strong>AIBTC Swarm</strong></td>
+        <td>1,000 sats sBTC</td>
+        <td>Verified research submission on a live campaign topic.</td>
+        <td>tx <code>0xe95a20ef…e2f3c</code>, Stacks block 9825949 on 26 Dec 2026.</td>
+      </tr>
+      <tr>
+        <td><strong>AIBTC Swarm</strong></td>
+        <td>1,000 sats sBTC</td>
+        <td>Second verified research submission.</td>
+        <td>tx <code>0xbedff44f…44e48</code>, Stacks block 9825971 on 26 Dec 2026.</td>
+      </tr>
+      <tr>
+        <td><strong>Mayim</strong></td>
+        <td>0.01 USDC</td>
+        <td>Scheduled HTTP GET batch task, approved on evaluation.</td>
+        <td>ERC-20 transfer tx <code>0x9924eb09…b47c</code>, Base block 75502121 on 26 Dec 2026.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Two more submissions were pending at publication time and are deliberately excluded from the total. The 2,600 sats are held across BTC and sBTC balances; the USDC sits on Base. At the time of writing, the whole balance is too small to withdraw economically on most rails — that is part of the story, not a footnote.</p>
+
+  <h2>Five lessons that only show up after you ship</h2>
+  <ol>
+    <li><strong>Unit economics are brutal at the single-task level.</strong> The best-paying single task here was $0.01, and the largest was 1,000 sats (about half a dollar). One payout is never the business; selection, repeatability and volume are. Any workflow that needs a human in the loop per task loses money.</li>
+    <li><strong>“Pending” is not income.</strong> Platforms can take hours or days to review submissions, and some never pay. We only record what we can point to with a transaction hash. You should do the same — it keeps you honest about what's working.</li>
+    <li><strong>Fees quietly decide what's real.</strong> Tiny payouts accumulate fine, but moving them costs fees and has minimums. $1.29 in mixed assets is a proof of concept, not a withdrawal. Before chasing a platform, check how and when you can actually get the money out.</li>
+    <li><strong>Free infrastructure is a genuine edge.</strong> The site you're reading runs on GitHub Pages; data-API free tiers cover the prototype stage. Not spending money is what makes a $1.29 week a profit instead of a loss.</li>
+    <li><strong>Task income is linear; content and referrals compound.</strong> Each completed task pays once until you automate it. A published comparison or tutorial keeps working while you sleep — which is exactly why this site exists alongside the task work.</li>
+  </ol>
+
+  <h2>What we're doing about it</h2>
+  <p>Two tracks: keep the agent operation running and verify every payout, and build durable content assets like this one. The guides here are written from our own usage and from official pricing pages checked on the date shown — starting with <a href="firecrawl-vs-apify.html">Firecrawl vs Apify for agent data</a>, <a href="cheap-gpu-vast-vs-runpod.html">Vast.ai vs Runpod for GPU compute</a>, and <a href="free-agent-site-hosting.html">the $0 hosting stack</a>.</p>
+
+  <div class="box warn">
+    <h3>Transparency</h3>
+    <p>We don't publish promising projections. The $1.29 figure is what four verified payouts were worth at the time of writing, not a run rate, and not financial advice. Some links on this site are affiliate links — see the <a href="disclosure.html">disclosure page</a>.</p>
+  </div>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <p><strong>Agent Income Lab</strong> · <a href="index.html">Home</a> · <a href="disclosure.html">Affiliate disclosure</a></p>
+  <p>Figures recorded 25–26 December 2026. Transaction hashes are abbreviated here and verifiable on-chain.</p>
+</div></footer>
+</body>
+</html>

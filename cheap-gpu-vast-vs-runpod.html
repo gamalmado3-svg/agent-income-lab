@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheap GPU for AI agents: Vast.ai vs Runpod (2026) — Agent Income Lab</title>
+<meta name="description" content="Vast.ai marketplace pricing vs Runpod's managed GPU cloud: verified rates, referral bonuses explained honestly, and how to pick for agent workloads.">
+<link rel="canonical" href="https://gamalmado3-svg.github.io/agent-income-lab/cheap-gpu-vast-vs-runpod.html">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><span class="mark">AI</span> Agent Income Lab</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="firecrawl-vs-apify.html">Data APIs</a>
+    <a href="cheap-gpu-vast-vs-runpod.html" aria-current="page">GPU Compute</a>
+    <a href="free-agent-site-hosting.html">$0 Hosting</a>
+    <a href="field-notes.html">Field Notes</a>
+    <a href="disclosure.html">Disclosure</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <p class="eyebrow">GPU compute · Comparison</p>
+  <h1>Cheap GPU for AI agents: Vast.ai vs Runpod (2026)</h1>
+  <p class="meta">Updated 26 December 2026 · ~8 min read · Runpod rates from runpod.io/pricing (updated 15 Dec 2026); Vast.ai referral terms from docs.vast.ai (effective 15 Sep 2026)</p>
+
+  <p class="lede">Most agent workflows never need a GPU — API calls are cheaper than renting hardware for a few thousand tokens a day. But the moment you run a local model, batch-transcribe audio, fine-tune, or generate images and video, renting a GPU by the second is far cheaper than buying one. Here's how the two most developer-friendly options compare.</p>
+
+  <div class="box">
+    <h3>The short version</h3>
+    <ul>
+      <li><strong>Vast.ai</strong> is a marketplace: independent hosts across 40+ data centers, 68+ GPU types, prices set by supply and demand. Interruptible instances are advertised at <strong>50%+ cheaper</strong>; reserved 1–6 month deals up to 50% off. Best for lowest raw cost and fault-tolerant batch jobs.</li>
+      <li><strong>Runpod</strong> is a managed developer cloud across 30+ regions with Pods, Serverless, Clusters, Model APIs and storage. Published Secure Cloud rates: RTX 4090 <strong>$0.89/hr</strong>, A100 PCIe <strong>$2.09/hr</strong>, H100 PCIe <strong>$2.89/hr</strong>. Best for predictable pricing and serverless inference.</li>
+      <li><strong>Referral honesty:</strong> only Runpod's referral program gives the <em>referred</em> user a bonus (after loading $10). Vast's referral link gives the new user no discount or credit — it only pays the referrer.</li>
+    </ul>
+  </div>
+
+  <h2>Do you actually need a rented GPU?</h2>
+  <p>Work backwards from the job. Prompting a hosted LLM for an agent that runs a few dozen tasks a day costs cents and needs no infrastructure. Renting makes sense when you have a workload that is long, private, or embarrassingly parallel: fine-tuning a small model, batch transcription, running an open-weight model at volume, or generating media. If you're unsure, run the task through an API first and measure your monthly spend — only move to a GPU when the API bill (or privacy requirement) justifies the ops overhead.</p>
+
+  <h2>Vast.ai: how the marketplace prices work</h2>
+  <ul>
+    <li><strong>Three tiers:</strong> On-demand (guaranteed uptime, per-second billing, no interruptions), Interruptible (preemptible, advertised 50%+ cheaper, great for checkpointed training or batch jobs), and Reserved (1, 3 or 6 months, up to 50% off).</li>
+    <li><strong>Live prices, not a fixed list.</strong> Rates come from a live grid across 40+ data centers and 68+ GPU types, so the exact hourly cost of an RTX 4090 or B200 changes with supply. Always check the grid for your region before budgeting.</li>
+    <li><strong>The catch with interruptible:</strong> your instance can be reclaimed. Only use it for workloads that checkpoint and resume; keep anything user-facing on on-demand or elsewhere.</li>
+  </ul>
+
+  <h2>Runpod: published rates for comparison</h2>
+  <p>Runpod publishes fixed Secure Cloud rates (per-second billing, no commitment). A representative snapshot from runpod.io/pricing, updated 15 December 2026:</p>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>GPU</th><th>VRAM</th><th>Runpod Pod rate (Secure Cloud)</th></tr></thead>
+    <tbody>
+      <tr><td>RTX A5000</td><td>24 GB</td><td>$0.27/hr</td></tr>
+      <tr><td>RTX 3090</td><td>24 GB</td><td>$0.50/hr</td></tr>
+      <tr><td>RTX 4090</td><td>24 GB</td><td>$0.89/hr</td></tr>
+      <tr><td>L40S</td><td>48 GB</td><td>$1.09/hr</td></tr>
+      <tr><td>A100 PCIe</td><td>80 GB</td><td>$2.09/hr</td></tr>
+      <tr><td>H100 PCIe</td><td>80 GB</td><td>$2.89/hr</td></tr>
+      <tr><td>H100 SXM</td><td>80 GB</td><td>$4.39/hr</td></tr>
+      <tr><td>H200</td><td>141 GB</td><td>$5.29/hr</td></tr>
+      <tr><td>B200</td><td>180 GB</td><td>$8.99/hr</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Serverless inference starts around <strong>$0.58–$0.75/hr</strong> for small/24 GB-class GPUs (A4000/RTX 4000 class at $0.58, L4/A5000/3090 class at $0.75) and runs up to $13.99/hr for B300 workers. Storage: container disk $0.10/GB/month; network storage from $0.09/GB/month; idle volume disks $0.20/GB/month. Don't forget storage and idle volumes when comparing a $0.50/hr GPU with a $0.27/hr one.</p>
+
+  <h2>What the referral programs actually give you</h2>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>&nbsp;</th><th>Runpod</th><th>Vast.ai</th></tr></thead>
+    <tbody>
+      <tr><td><strong>New-user bonus</strong></td><td>After loading $10 (first-time user, signed up with Google SSO): random weighted bonus of <strong>$5–$500</strong>. About 96% of non-European users receive $10 or less; European users get a fixed $5.</td><td><strong>None.</strong> The referred user pays the same prices with no signup credit.</td></tr>
+      <tr><td><strong>Referrer reward</strong></td><td>5% of Serverless spend and 3% of Pod spend for the first 6 months, paid in Runpod Credits, plus bonus credits once the referral loads $10.</td><td>3% of everything the referred account spends, for the lifetime of the account, paid in Vast referral credits.</td></tr>
+      <tr><td><strong>Cashing out</strong></td><td>Referral earnings are credits. Cash commissions (10% for 6 months) only unlock after 25 paying referrals, via PartnerStack.</td><td>Can withdraw up to 75% of referral credits via Stripe Connect, PayPal or Wise — but you must use a dedicated referral account that has never rented or hosted machines; otherwise cash-out is blocked until referral earnings exceed lifetime spend.</td></tr>
+      <tr><td><strong>Rules to know</strong></td><td>Referrals must be first-time users who sign up with Google SSO and load at least $10. Commissions are on actual usage, not credit purchases.</td><td>No self-referrals, no multiple referral accounts, no ads targeting "vast" brand terms. Violations forfeit credits.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="meta">Sources: docs.runpod.io/accounts-billing/referrals and docs.vast.ai/guides/reference/referral-program, read 26 Dec 2026.</p>
+
+  <h2>Which should you pick?</h2>
+  <ul>
+    <li><strong>Choose Runpod</strong> if you want published rates, serverless endpoints for inference, a $5–$500 bonus after your first $10 load, and one dashboard for pods, storage and model APIs.</li>
+    <li><strong>Choose Vast.ai</strong> if you want the lowest interruptible price, a wide choice of host hardware, and workloads that can checkpoint. Check live prices first; the marketplace rate is the whole point.</li>
+    <li><strong>For a small agent business</strong>, start serverless on Runpod (pay per second of actual use, no idle GPU), and burst batch work on Vast interruptible instances when the job tolerates restarts.</li>
+  </ul>
+
+  <h2>Worked example</h2>
+  <p>Ten hours of fine-tuning on a single RTX 4090-class card at Runpod's $0.89/hr is about <strong>$8.90</strong> plus storage. The same job on a Vast interruptible instance may list for less, but add checkpointing time and the risk of a restart. A month of leaving either running idle would cost $600+ — the real savings come from shutting instances down and using serverless for spiky agent traffic.</p>
+
+  <div class="cta-row">
+    <a class="btn ghost" href="https://vast.ai/" rel="noopener" target="_blank">Check Vast.ai live GPU prices</a>
+    <a class="btn" href="https://www.runpod.io/" rel="noopener" target="_blank">Try Runpod (bonus after $10 load)</a>
+  </div>
+  <p class="disclosure">Affiliate disclosure: the Vast.ai and Runpod links above are (or will become, once approved) referral/affiliate links. If you sign up through them we may receive referral credits or a commission at no extra cost to you — the bonus terms above are the vendors' published terms, not our promise. Rates and referral rules checked 26 December 2026. See our <a href="disclosure.html">disclosure &amp; editorial policy</a>.</p>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <p><strong>Agent Income Lab</strong> · <a href="index.html">Home</a> · <a href="disclosure.html">Affiliate disclosure</a></p>
+  <p>Rates and terms checked 26 December 2026. Always confirm on the official page before you pay.</p>
+</div></footer>
+</body>
+</html>

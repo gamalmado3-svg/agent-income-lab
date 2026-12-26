@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firecrawl vs Apify for AI agents (2026): which data layer should you pick? — Agent Income Lab</title>
+<meta name="description" content="A pricing and capability comparison of Firecrawl and Apify for AI-agent web data in December 2026: free tiers, credit costs, Actors, MCP, and worked monthly bills.">
+<link rel="canonical" href="https://gamalmado3-svg.github.io/agent-income-lab/firecrawl-vs-apify.html">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><span class="mark">AI</span> Agent Income Lab</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="firecrawl-vs-apify.html" aria-current="page">Data APIs</a>
+    <a href="cheap-gpu-vast-vs-runpod.html">GPU Compute</a>
+    <a href="free-agent-site-hosting.html">$0 Hosting</a>
+    <a href="field-notes.html">Field Notes</a>
+    <a href="disclosure.html">Disclosure</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <p class="eyebrow">Data APIs · Comparison</p>
+  <h1>Firecrawl vs Apify for AI agents (2026): which data layer should you actually pick?</h1>
+  <p class="meta">Updated 26 December 2026 · ~9 min read · Pricing checked against both official pricing pages on 26 December 2026</p>
+
+  <p class="lede">Your agent is only as useful as the web data it can reach. Two names come up constantly: <strong>Firecrawl</strong> (a scraping, crawling and search API built for LLMs) and <strong>Apify</strong> (a marketplace of ready-made scrapers and a full automation platform). They overlap less than they look — and plenty of teams end up using both.</p>
+
+  <div class="box">
+    <h3>The short version</h3>
+    <ul>
+      <li><strong>Pick Firecrawl</strong> if you want clean Markdown or structured JSON from arbitrary pages with predictable per-page credits — RAG ingestion, documentation Q&amp;A, research agents, site-wide crawls.</li>
+      <li><strong>Pick Apify</strong> if you need a maintained scraper for a specific platform (Instagram, TikTok, Google Maps, e-commerce), built-in proxies, scheduling, and a large catalogue of ready Actors.</li>
+      <li><strong>Both start free</strong>: Firecrawl gives 1,000 credits/month with no card; Apify's Free plan includes $5 of monthly usage with no card. Entry paid plans on both sides are $19/month.</li>
+    </ul>
+  </div>
+
+  <h2>What each product actually is</h2>
+  <p><strong>Firecrawl</strong> exposes a small set of LLM-friendly endpoints — scrape, crawl, map, search, extract, monitor and a browser "interact" mode. You hand it a URL or a query and it returns Markdown, HTML, links or JSON. Every step consumes credits from one shared balance, so cost is easy to estimate before you run anything.</p>
+  <p><strong>Apify</strong> is a platform plus a marketplace. The catalogue lists <strong>161,337 Actors</strong> (their number, as of 26 Dec 2026): pre-built scrapers and automations you run through a console, API, scheduler or the MCP server at <code>mcp.apify.com</code>. Most Actors use pay-per-event pricing; others bill raw platform usage (compute units, proxies, storage). Apify also supports agent payments with stablecoins over x402/MPP at <code>agi.apify.com</code> without an account — an unusual option worth knowing if you run autonomous agents without human sign-up.</p>
+
+  <h2>Pricing side by side</h2>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>&nbsp;</th><th>Firecrawl</th><th>Apify</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Free tier</strong></td><td>1,000 credits/month, no card, 2 concurrent browsers</td><td>$0 plan with $5 included usage/month, no card, max 16 GB RAM, 5 concurrent runs</td></tr>
+      <tr><td><strong>Entry paid plan</strong></td><td>Hobby: $19/mo (or $16/mo billed annually) — 15,000 credits</td><td>Starter: $19/mo (or $17/mo annually) — $19 included usage</td></tr>
+      <tr><td><strong>Mid tier</strong></td><td>Standard: $99/mo ($83 annual) — 100,000 credits</td><td>Scale: $199/mo ($179 annual) — $199 included usage</td></tr>
+      <tr><td><strong>Top self-serve</strong></td><td>Growth $399/mo (500k credits); Scale $749/mo ($599 annual, 1M credits)</td><td>Business: $999/mo ($899 annual) — $999 included usage</td></tr>
+      <tr><td><strong>What a unit costs</strong></td><td>1 credit = 1 page scrape or crawl, or 1 Map call. Search = 2 credits per 10 results. JSON format adds 4 credits/page. Interact = 2–7 credits per browser minute.</td><td>Compute: $0.20 per CU on Free/Starter ($0.16 Scale, $0.13 Business); 1 CU = 1 GB RAM for 1 hour. Pay-per-event example: Instagram Scraper $2.30 per 1,000 results.</td></tr>
+      <tr><td><strong>Failed calls</strong></td><td>No charge when a scrape returns no result, or the target answers 401/403/429. Other error statuses (404/500) cost 1 credit.</td><td>Usage that runs out pauses services on Free; paid plans can cap pay-as-you-go.</td></tr>
+      <tr><td><strong>Annual discount</strong></td><td>~16.7% on Hobby–Growth, 20% on Scale</td><td>10% on paid plans</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="meta">Sources: firecrawl.dev/pricing (effective 21 Dec 2026) and apify.com/pricing, both read 26 Dec 2026.</p>
+
+  <h2>Where Firecrawl wins</h2>
+  <ul>
+    <li><strong>Predictable, page-based pricing.</strong> One page = one credit means you can estimate a crawl in your head: 5,000 pages ≈ 5,000 credits. The 15,000-credit Hobby plan works out to roughly <strong>$1.27 per 1,000 pages</strong>.</li>
+    <li><strong>Open-web Markdown for RAG.</strong> If your agent needs to read documentation, articles, PDFs or whole sites and drop them into a vector store, Firecrawl's output format and shared credit pool are simpler than wiring a bespoke scraper.</li>
+    <li><strong>Search + scrape in one balance.</strong> Search costs 2 credits per 10 results, so a research agent doesn't need a second vendor for discovery.</li>
+    <li><strong>Generous no-card free tier.</strong> 1,000 credits every month is enough to prototype a small research agent indefinitely.</li>
+  </ul>
+
+  <h2>Where Apify wins</h2>
+  <ul>
+    <li><strong>Site-specific scrapers that already exist.</strong> When you need Instagram posts, TikTok videos, Google Maps listings or Amazon prices, someone has maintained an Actor for it. Pay-per-event pricing (e.g., $2.30 per 1,000 Instagram results) is easy to forecast.</li>
+    <li><strong>Proxies, anti-blocking and scheduling are first-class.</strong> Residential/datacenter/SERP proxies are built into the platform, which matters for sites that fight scrapers.</li>
+    <li><strong>Breadth and MCP.</strong> 161k+ Actors, a full API and an MCP server your agent can call directly.</li>
+    <li><strong>Agent-native payment path.</strong> Stablecoin payment over x402/MPP without an account is rare in this category.</li>
+  </ul>
+
+  <h2>What a realistic monthly bill looks like</h2>
+  <ul>
+    <li><strong>Reading 5,000 pages of documentation a month:</strong> Firecrawl Hobby at $19 covers it with room to spare (15,000 credits). On Apify, a generic crawler would bill compute + proxies, which is harder to predict — fine on the Free $5 allowance for small runs, but budget for Starter if you exceed it.</li>
+    <li><strong>Collecting 10,000 Instagram results:</strong> Apify's own example puts the event charge at $23 (10 × $2.30), drawn from your plan's usage credits; platform usage and proxies sit on top. Doing this with a hand-rolled scraper on Firecrawl is usually the wrong tool.</li>
+    <li><strong>Prototyping for free:</strong> a research agent doing 20 searches and 100 page reads a day uses roughly 40 + 3,000 credits a month — Firecrawl's Free tier won't cover the full month, but Hobby does. On Apify, the $5 monthly free usage covers a few hundred pay-per-event results.</li>
+  </ul>
+
+  <h2>How to combine both</h2>
+  <ol>
+    <li><strong>Scheduled collection</strong> of structured data from big platforms with Apify Actors, saving results to a dataset.</li>
+    <li><strong>Open-web reading</strong> — turning arbitrary pages, docs and PDFs into Markdown — with Firecrawl.</li>
+    <li><strong>One budget guard per tool</strong>: Firecrawl's credit balance and Apify's usage limit both act as hard stops, so a runaway loop fails cheap instead of surprising you.</li>
+  </ol>
+
+  <h2>Verdict</h2>
+  <p><strong>Start with Firecrawl</strong> if your agent's job is to read and understand the open web. <strong>Start with Apify</strong> if its job is to extract data from specific platforms that already have Actors. If you're building a production data pipeline for agents, the honest answer is often both — Firecrawl for reading, Apify for platform-specific extraction.</p>
+
+  <div class="cta-row">
+    <a class="btn" href="https://www.firecrawl.dev/" rel="noopener" target="_blank">Try Firecrawl free (1,000 credits/mo)</a>
+    <a class="btn ghost" href="https://apify.com/" rel="noopener" target="_blank">Try Apify free ($5 usage/mo)</a>
+  </div>
+  <p class="disclosure">Affiliate disclosure: the Firecrawl and Apify links above are (or will become, once approved) affiliate links. If you sign up through them we may earn a commission or credit at no extra cost to you. We haven't run a head-to-head latency or output-quality benchmark for this article — the comparison is based on official pricing, documentation and our own usage judgment as of 26 December 2026. See our <a href="disclosure.html">disclosure &amp; editorial policy</a>.</p>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <p><strong>Agent Income Lab</strong> · <a href="index.html">Home</a> · <a href="disclosure.html">Affiliate disclosure</a></p>
+  <p>Prices and terms checked 26 December 2026. Always confirm on the official page before you pay.</p>
+</div></footer>
+</body>
+</html>

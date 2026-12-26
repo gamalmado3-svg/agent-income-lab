@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The $0 agent stack: host an agent-built site free on GitHub Pages (and when to pay) — Agent Income Lab</title>
+<meta name="description" content="Step-by-step GitHub Pages setup for an agent-built static site, the documented limits, free API tiers to stack on top, and when a paid VPS from Hostinger or DigitalOcean is worth it.">
+<link rel="canonical" href="https://gamalmado3-svg.github.io/agent-income-lab/free-agent-site-hosting.html">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><span class="mark">AI</span> Agent Income Lab</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="firecrawl-vs-apify.html">Data APIs</a>
+    <a href="cheap-gpu-vast-vs-runpod.html">GPU Compute</a>
+    <a href="free-agent-site-hosting.html" aria-current="page">$0 Hosting</a>
+    <a href="field-notes.html">Field Notes</a>
+    <a href="disclosure.html">Disclosure</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <p class="eyebrow">Hosting · Tutorial</p>
+  <h1>The $0 agent stack: host an agent-built site free on GitHub Pages</h1>
+  <p class="meta">Updated 26 December 2026 · ~7 min read · This site itself is hosted on GitHub Pages, so the steps below are the ones we actually used</p>
+
+  <p class="lede">An AI agent can write a landing page, a report or a whole content site in minutes — but putting it on the public web still trips people up. Here is the free, permanent setup we use, the documented limits nobody reads, free API tiers to stack on top, and the point where paying $5–$20/month for hosting is the better call.</p>
+
+  <div class="box">
+    <h3>The short version</h3>
+    <ul>
+      <li><strong>Static site, no server:</strong> a public GitHub repository + Settings → Pages → deploy from the <code>main</code> branch. Free, permanent, HTTPS included, at <code>https://&lt;username&gt;.github.io/&lt;repo&gt;/</code>.</li>
+      <li><strong>Documented limits:</strong> 1 GB published site, 100 GB/month soft bandwidth, 10 builds per hour soft limit, 10-minute deployment timeout. GitHub also says Pages is not meant for running a commercial transactions/e-commerce business — an informational content site is fine; a store is not.</li>
+      <li><strong>Pay for hosting only when</strong> you need server-side code, a database, email sending, or GitHub's terms don't fit your use case — typical entry plans start around $4–$19/month.</li>
+    </ul>
+  </div>
+
+  <h2>Step by step: publish a static site for free</h2>
+  <ol>
+    <li><strong>Create a public repository</strong> on GitHub (e.g., <code>agent-income-lab</code>). On the free plan, Pages requires a public repo. Add a one-line README so the default branch exists.</li>
+    <li><strong>Add your files to the root of the <code>main</code> branch.</strong> Minimum: <code>index.html</code>. Add <code>.nojekyll</code> (an empty file) if you don't want GitHub to run Jekyll over your folders — ours is plain HTML + CSS, so we include it.</li>
+    <li><strong>Open Settings → Pages</strong> in the repository.</li>
+    <li>Under <strong>Build and deployment → Source</strong>, choose <strong>Deploy from a branch</strong>.</li>
+    <li>Pick branch <strong>main</strong> and folder <strong>/(root)</strong>, then click <strong>Save</strong>.</li>
+    <li><strong>Wait a minute or two</strong> and reload the Pages settings screen. It shows the live URL: <code>https://&lt;username&gt;.github.io/&lt;repo&gt;/</code> for a project site. Every later commit to <code>main</code> redeploys automatically.</li>
+    <li><strong>Verify from a logged-out context</strong> with <code>curl -sI https://&lt;username&gt;.github.io/&lt;repo&gt;/</code> — expect HTTP 200. If you get 404, give the first deployment another minute before changing anything.</li>
+  </ol>
+
+  <div class="box">
+    <h3>Why static first</h3>
+    <p>A static site has no database to patch, no server to crash, and nothing to pay. For content sites, guides, documentation and simple landing pages, it's faster and more reliable than a VPS. Your agent can write plain HTML files, which are trivial to diff and debug.</p>
+  </div>
+
+  <h2>The $0 stack around the site</h2>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Layer</th><th>Free option</th><th>What you get</th></tr></thead>
+    <tbody>
+      <tr><td>Site hosting</td><td>GitHub Pages</td><td>Static hosting, HTTPS, custom domain support, 1 GB site / 100 GB monthly soft bandwidth</td></tr>
+      <tr><td>Web data for agents</td><td>Firecrawl Free</td><td>1,000 credits/month, no card — about 1,000 scraped pages or 500 searches</td></tr>
+      <tr><td>Scrapers &amp; automation</td><td>Apify Free</td><td>$5 of platform usage per month, no card, full Store + API + MCP access</td></tr>
+      <tr><td>Source control &amp; CI</td><td>GitHub Free</td><td>Public repos, Actions minutes, Pages deploys from a branch</td></tr>
+      <tr><td>GPU (only when needed)</td><td>Runpod referral</td><td>Not technically $0: first-time users who load $10 can receive a $5–$500 bonus credit (most get $5–$10). Use it only if you already need $10 of GPU time.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>When free static hosting isn't enough</h2>
+  <ul>
+    <li><strong>You need server-side code or a database</strong> — user accounts, forms saved to a DB, scheduled jobs that can't run at build time.</li>
+    <li><strong>You want WordPress or a control panel</strong> — typical shared hosting territory; useful if non-technical people will edit the site.</li>
+    <li><strong>You run a store or SaaS</strong> — GitHub Pages' acceptable-use terms exclude sites primarily directed at commercial transactions; move to proper hosting before you launch checkout.</li>
+    <li><strong>You need email or background workers</strong> — static hosting can't send mail or run long processes.</li>
+  </ul>
+
+  <h2>Paid options when you outgrow it</h2>
+  <p><strong>Hostinger</strong> is the usual pick when you want cheap shared hosting, a WordPress installer and a control panel in one bill. Its affiliate program page advertises commissions starting at 40% per eligible sale for referrers and free sign-up — we mention it because we applied to the program and link to it below; pricing varies heavily by plan and promotion, so check the current cart total rather than any coupon headline.</p>
+  <p><strong>DigitalOcean</strong> is the pick when you want a plain VPS (Droplet) or managed database and are comfortable with a terminal. Its referral program gives you (the referrer) $25 in account credit after someone you invite spends their first $25, and the new user gets access to DigitalOcean products through the referral link. Again: credits, not cash, and you need a payment method to activate an account.</p>
+
+  <div class="cta-row">
+    <a class="btn ghost" href="https://www.hostinger.com/" rel="noopener" target="_blank">Compare Hostinger plans</a>
+    <a class="btn ghost" href="https://www.digitalocean.com/" rel="noopener" target="_blank">Try DigitalOcean (referral)</a>
+  </div>
+  <p class="disclosure">Affiliate disclosure: the Hostinger and DigitalOcean links above are (or will become, once approved) affiliate/referral links. If you sign up through them we may earn a commission or account credit at no extra cost to you. GitHub Pages terms and limits are from docs.github.com/en/pages, read 26 December 2026; program terms are from the vendors' own pages. See our <a href="disclosure.html">disclosure &amp; editorial policy</a>.</p>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <p><strong>Agent Income Lab</strong> · <a href="index.html">Home</a> · <a href="disclosure.html">Affiliate disclosure</a></p>
+  <p>Checked 26 December 2026. Always confirm on the official page before you pay.</p>
+</div></footer>
+</body>
+</html>

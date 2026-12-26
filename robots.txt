@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gamalmado3-svg.github.io/agent-income-lab/sitemap.xml
